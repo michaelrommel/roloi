@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Source for the app icons: regenerate with `npm run icons`. -->
+  <defs>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3a"/>
+      <stop offset="1" stop-color="#2a2a2a"/>
+    </linearGradient>
+    <linearGradient id="bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232323"/>
+      <stop offset="1" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <clipPath id="card">
+      <rect x="176" y="64" width="672" height="896" rx="80"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect x="176" y="64" width="672" height="448" fill="url(#top)"/>
+    <rect x="176" y="512" width="672" height="448" fill="url(#bottom)"/>
+  </g>
+
+  <!-- Digit "4" with its triangular counter cut out. -->
+  <path fill="#ececec" fill-rule="evenodd" d="
+    M 548 216 L 672 216 L 672 600 L 756 600 L 756 704 L 672 704 L 672 808
+    L 548 808 L 548 704 L 268 704 L 268 600 Z
+    M 548 392 L 548 600 L 404 600 Z"/>
+
+  <!-- Hinge gap across the middle, with small side notches. -->
+  <rect x="176" y="502" width="672" height="20" fill="#0d0d0d"/>
+  <rect x="164" y="472" width="28" height="80" rx="8" fill="#0d0d0d"/>
+  <rect x="832" y="472" width="28" height="80" rx="8" fill="#0d0d0d"/>
+</svg>

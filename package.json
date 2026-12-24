@@ -1,0 +1,33 @@
+{
+  "name": "roloi",
+  "version": "0.1.0",
+  "description": "Flip-clock style clock, timer and stopwatch",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "tauri": "tauri",
+    "build:win": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --no-bundle && mkdir -p dist/windows-msvc && cp src-tauri/target/x86_64-pc-windows-msvc/release/roloi.exe dist/windows-msvc/",
+    "build:win-gnu": "tauri build --target x86_64-pc-windows-gnu --no-bundle && mkdir -p dist/windows-gnu && cp src-tauri/target/x86_64-pc-windows-gnu/release/roloi.exe src-tauri/target/x86_64-pc-windows-gnu/release/WebView2Loader.dll dist/windows-gnu/",
+    "start:win": "powershell.exe -NoProfile -Command \"Start-Process -FilePath '$(wslpath -w dist/windows-msvc/roloi.exe)'\"",
+    "icons": "tauri icon app-icon.svg && rm -rf src-tauri/icons/android src-tauri/icons/ios && cp src-tauri/icons/64x64.png static/favicon.png"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.10",
+    "@sveltejs/kit": "^2.65.1",
+    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "svelte": "^5.56.3",
+    "svelte-check": "^4.6.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16",
+    "@tauri-apps/cli": "^2"
+  }
+}

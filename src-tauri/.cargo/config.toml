@@ -1,0 +1,4 @@
+# Silence harmless "missing PDB" linker warnings from the MSVC CRT when
+# cross-compiling with cargo-xwin (lld-link).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/ignore:4099"]
