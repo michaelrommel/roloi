@@ -40,7 +40,7 @@ npm version "$new" --no-git-tag-version >/dev/null
 # Only the first `version = ...` line, which is the one in [package].
 perl -0pi -e "s/^version = \"[^\"]*\"/version = \"$new\"/m" src-tauri/Cargo.toml
 # Let cargo update the version of roloi in Cargo.lock.
-(cd src-tauri && cargo metadata --format-version 1 --offline >/dev/null)
+(cd src-tauri && cargo metadata --format-version 1 >/dev/null)
 
 git add package.json package-lock.json src-tauri/Cargo.toml src-tauri/Cargo.lock
 git commit -q -m "Release v$new"
