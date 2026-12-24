@@ -92,3 +92,7 @@ From WSL use `roloi.exe --send ...`, Windows pipes are not reachable from WSL2 d
 - `src/routes/+page.svelte` - the app
 - `src-tauri/src/control.rs` - control pipe (named pipe on Windows, FIFO on Unix)
 - `src-tauri/` - Rust shell (window config in `tauri.conf.json`)
+
+## License
+
+[MIT](LICENSE) © 2026 Michael Rommel

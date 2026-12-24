@@ -2,7 +2,8 @@
 name = "roloi"
 version = "0.1.0"
 description = "Flip-clock style clock, timer and stopwatch"
-authors = ["rommel"]
+authors = ["Michael Rommel <rommel@layer-7.net>"]
+license = "MIT"
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
