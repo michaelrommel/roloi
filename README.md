@@ -2,6 +2,34 @@
 
 A simple flip-clock style clock, timer and stopwatch built with Tauri 2 + SvelteKit (Svelte 5) + TypeScript.
 
+## Screenshots
+
+### Clock Mode
+
+Normal clock display
+
+![Clock Mode](./assets/SCR-20261224-qsnq.jpeg)
+
+Display with mode buttons on hover
+
+![Clock Mode Overlay](./assets/SCR-20261224-qtdt.jpeg)
+
+### Timer Mode
+
+Running timer
+
+![Timer Mode](./assets/SCR-20261224-qtrp.jpeg)
+
+Setting the timer
+
+![Timer Set Mode](./assets/SCR-20261224-qtla.jpeg)
+
+### Stopwatch Mode
+
+Running stopwatch 
+
+![Stopwatch Mode](./assets/SCR-20261224-qtww.jpeg)
+
 ## Development
 
 ```sh
