@@ -93,6 +93,16 @@ From WSL use `roloi.exe --send ...`, Windows pipes are not reachable from WSL2 d
 - `src-tauri/src/control.rs` - control pipe (named pipe on Windows, FIFO on Unix)
 - `src-tauri/` - Rust shell (window config in `tauri.conf.json`)
 
+## Releasing
+
+```sh
+scripts/bump.sh patch      # or minor, major, or an explicit X.Y.Z
+git push --follow-tags
+```
+
+The script updates the version in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml` and
+`Cargo.lock` (Tauri takes its version from `Cargo.toml`), then creates a commit and a tag `vX.Y.Z`.
+
 ## License
 
 [MIT](LICENSE) © 2026 Michael Rommel
