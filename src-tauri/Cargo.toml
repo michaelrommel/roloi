@@ -1,6 +1,6 @@
 [package]
 name = "roloi"
-version = "1.0.0"
+version = "1.1.0"
 description = "Flip-clock style clock, timer and stopwatch"
 authors = ["Michael Rommel <rommel@layer-7.net>"]
 license = "MIT"
