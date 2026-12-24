@@ -1,26 +1,9 @@
+mod cli;
+mod console;
 mod control;
 
 use std::sync::{Arc, Mutex, PoisonError};
 use tauri::{AppHandle, Emitter, Manager, RunEvent};
-
-const USAGE: &str = "\
-Flip-clock style clock, timer and stopwatch.
-
-Usage:
-  roloi [WORDS...]          start roloi (or pass WORDS to the running instance)
-  roloi --send WORDS...     pass WORDS to the running instance, fail if none runs
-  roloi --help
-
-WORDS are executed left to right:
-  clock | timer | stopwatch   switch mode
-  start | pause | reset       control timer/stopwatch of the current mode
-  set [[HH:]MM:]SS            set the timer duration
-  fullscreen | windowed       change the window
-  quit                        close roloi
-
-Example:
-  roloi --send stopwatch reset start
-";
 
 /// Command lines received before the frontend is ready to listen.
 #[derive(Default)]
@@ -50,28 +33,17 @@ fn take_pending_commands(inbox: tauri::State<'_, Mutex<Inbox>>) -> Vec<String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    match args.first().map(String::as_str) {
-        Some("-h" | "--help") => {
-            print!("{USAGE}");
-            return;
+    let cli = cli::parse(&control::describe());
+    if cli.send {
+        if let Err(e) = control::send_or_explain(&cli.words.join(" ")) {
+            console::print_text(&format!("roloi: {e}\n"), true);
+            std::process::exit(1);
         }
-        Some("--send") => {
-            if args.len() < 2 {
-                eprintln!("roloi: --send needs at least one word\n\n{USAGE}");
-                std::process::exit(2);
-            }
-            if let Err(e) = control::send_or_explain(&args[1..].join(" ")) {
-                eprintln!("roloi: {e}");
-                std::process::exit(1);
-            }
-            return;
-        }
-        _ => {}
+        return;
     }
 
     // Already running? Then just forward the words.
-    let line = args.join(" ");
+    let line = cli.words.join(" ");
     if let Ok(true) = control::send(&line) {
         return;
     }

@@ -46,6 +46,8 @@ npm run icons
 
 ## Keys
 
+`roloi --help` lists all command words, keys and mouse actions.
+
 | Key          | Action                     |
 |--------------|----------------------------|
 | `F11` / `f`  | Toggle fullscreen          |
