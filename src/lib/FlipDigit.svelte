@@ -10,11 +10,17 @@
   let {
     value,
     half = 150,
+    lower = 350,
     animate = true,
   }: {
     value: string;
-    /** Duration of each half of the flip in ms (the bounce adds half of that). */
+    /** Duration of the upper half falling down, in ms. */
     half?: number;
+    /**
+     * Duration of the lower half including its bounce, in ms.
+     * The keyframes split it 150 falling / 100 bounce up / 100 bounce down.
+     */
+    lower?: number;
     /** If false, the value changes instantly. */
     animate?: boolean;
   } = $props();
@@ -38,7 +44,7 @@
   });
 </script>
 
-<div class="card" style:--half="{half}ms">
+<div class="card" style:--half="{half}ms" style:--lower="{lower}ms">
   <!-- Static halves: new value on top, old value at the bottom. -->
   <div class="half top"><span>{current}</span></div>
   <div class="half bottom"><span>{previous}</span></div>
@@ -127,8 +133,8 @@
 
   .flap-bottom {
     z-index: 2;
-    /* Falling part takes --half, the bounce another half of that. */
-    animation: flip-bottom calc(var(--half) * 1.5) linear var(--half) both;
+    /* Falling until 42.86%, bounce up until 71.43%, then back down. */
+    animation: flip-bottom var(--lower) linear var(--half) both;
   }
 
   @keyframes flip-top {
@@ -149,13 +155,13 @@
       /* Continues with the speed of the top half and still accelerates. */
       animation-timing-function: cubic-bezier(0.3, 0.3, 0.8, 0.6);
     }
-    66.67% {
+    42.86% {
       transform: rotateX(0deg);
       filter: brightness(1);
       animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
     }
-    83% {
-      transform: rotateX(14deg);
+    71.43% {
+      transform: rotateX(25deg);
       animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
     }
     100% {
