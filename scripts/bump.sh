@@ -38,7 +38,17 @@ echo "Bumping $current -> $new"
 
 npm version "$new" --no-git-tag-version >/dev/null
 # Only the first `version = ...` line, which is the one in [package].
-perl -0pi -e "s/^version = \"[^\"]*\"/version = \"$new\"/m" src-tauri/Cargo.toml
+python3 - "$new" <<'PY'
+import re
+import sys
+
+path = "src-tauri/Cargo.toml"
+with open(path) as f:
+    text = f.read()
+text = re.sub(r'^version = "[^"]*"', f'version = "{sys.argv[1]}"', text, count=1, flags=re.M)
+with open(path, "w") as f:
+    f.write(text)
+PY
 # Let cargo update the version of roloi in Cargo.lock.
 (cd src-tauri && cargo metadata --format-version 1 >/dev/null)
 
