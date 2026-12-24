@@ -31,6 +31,8 @@
 
 <style>
   button {
+    /* Clickable even inside click-through containers. */
+    pointer-events: auto;
     min-width: 7em;
     padding: 0.5em 1.2em;
     font: inherit;

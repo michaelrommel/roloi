@@ -35,6 +35,9 @@
 
 <style>
   .view {
+    /* Click-through, so the window can be dragged on the digits and around
+       the buttons (data-tauri-drag-region only reacts to <main> itself). */
+    pointer-events: none;
     display: flex;
     flex-direction: column;
     align-items: center;
