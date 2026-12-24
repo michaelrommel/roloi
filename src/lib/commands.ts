@@ -9,6 +9,7 @@ export interface CommandTarget {
   timer: Timer;
   stopwatch: Stopwatch;
   setFullscreen(on: boolean): void;
+  setAlwaysOnTop(on: boolean): void;
   quit(): void;
 }
 
@@ -55,11 +56,17 @@ export function runCommand(line: string, target: CommandTarget) {
       case "windowed":
         target.setFullscreen(false);
         break;
+      case "ontop":
+        target.setAlwaysOnTop(true);
+        break;
+      case "notontop":
+        target.setAlwaysOnTop(false);
+        break;
       case "quit":
         target.quit();
         return;
       default:
-        console.warn(`roloi: unknown command word "${word}" (known: ${MODES.join(", ")}, start, pause, reset, set, fullscreen, windowed, quit)`);
+        console.warn(`roloi: unknown command word "${word}" (known: ${MODES.join(", ")}, start, pause, reset, set, fullscreen, windowed, ontop, notontop, quit)`);
     }
   }
 }

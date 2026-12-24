@@ -53,9 +53,10 @@ npm run icons
 | `F11` / `f`  | Toggle fullscreen          |
 | `Esc`        | Leave fullscreen           |
 | `b`          | Toggle window borders      |
+| `t`          | Toggle always on top       |
 | `q`          | Quit                       |
 
-The window starts without borders; drag it anywhere on the background, double-click to maximize.
+The window starts without borders and always on top; drag it anywhere on the background, double-click to maximize.
 Moving the mouse shows an overlay with the mode buttons and a close button (×).
 
 ## Remote control
@@ -68,6 +69,7 @@ A running roloi reads command lines from a pipe. Words are executed left to righ
 | `start`, `pause`, `reset`     | act on the timer/stopwatch of the current mode |
 | `set [[HH:]MM:]SS`            | set the timer duration (`set 90`, `set 5:00`) |
 | `fullscreen`, `windowed`      | change the window                           |
+| `ontop`, `notontop`           | keep the window above others, or not        |
 | `quit`                        | close roloi                                 |
 
 ```sh

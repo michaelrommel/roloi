@@ -38,6 +38,7 @@
     timer,
     stopwatch,
     setFullscreen: (on) => void appWindow.setFullscreen(on),
+    setAlwaysOnTop: (on) => void appWindow.setAlwaysOnTop(on),
     quit: () => void appWindow.close(),
   };
 
@@ -92,6 +93,10 @@
     await appWindow.setDecorations(!(await appWindow.isDecorated()));
   }
 
+  async function toggleAlwaysOnTop() {
+    await appWindow.setAlwaysOnTop(!(await appWindow.isAlwaysOnTop()));
+  }
+
   async function onKeydown(e: KeyboardEvent) {
     if (mode === "timer" && timerView?.handleKey(e)) {
       e.preventDefault();
@@ -108,6 +113,9 @@
         break;
       case "b":
         await toggleDecorations();
+        break;
+      case "t":
+        await toggleAlwaysOnTop();
         break;
       case "q":
         await appWindow.close();

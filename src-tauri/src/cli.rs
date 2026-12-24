@@ -24,12 +24,14 @@ Words:
   start | pause | reset       control the timer/stopwatch of the current mode
   set [[HH:]MM:]SS            set the timer duration, e.g. set 90, set 5:00
   fullscreen | windowed       change the window
+  ontop | notontop            keep the window above others, or not
   quit                        close roloi
 
 Keys in the window:
   F11, f                      toggle fullscreen
   Esc                         leave fullscreen
   b                           toggle window borders
+  t                           toggle always on top
   q                           quit
   0-9, Backspace              enter the timer duration (after \"set\")
   Enter / Esc                 confirm / cancel the timer duration
