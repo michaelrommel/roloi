@@ -3,15 +3,15 @@
   import { invoke } from "@tauri-apps/api/core";
   import { listen } from "@tauri-apps/api/event";
   import { getCurrentWindow } from "@tauri-apps/api/window";
-  import FlipDisplay from "$lib/FlipDisplay.svelte";
-  import ModeBar from "$lib/ModeBar.svelte";
-  import type { Mode } from "$lib/mode";
-  import { runCommand, type CommandTarget } from "$lib/commands";
-  import TimerView from "$lib/TimerView.svelte";
-  import { Timer } from "$lib/timer.svelte";
-  import StopwatchView from "$lib/StopwatchView.svelte";
-  import { Stopwatch } from "$lib/stopwatch.svelte";
-  import { formatClock } from "$lib/time";
+  import FlipDisplay from "#lib/FlipDisplay.svelte";
+  import ModeBar from "#lib/ModeBar.svelte";
+  import type { Mode } from "#lib/mode.ts";
+  import { runCommand, type CommandTarget } from "#lib/commands.ts";
+  import TimerView from "#lib/TimerView.svelte";
+  import { Timer } from "#lib/timer.svelte.ts";
+  import StopwatchView from "#lib/StopwatchView.svelte";
+  import { Stopwatch } from "#lib/stopwatch.svelte.ts";
+  import { formatClock } from "#lib/time.ts";
 
   const appWindow = getCurrentWindow();
   /** Hide the mode overlay (and the cursor) after this much mouse inactivity. */
