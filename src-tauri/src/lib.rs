@@ -57,6 +57,8 @@ pub fn run() {
         .manage(Mutex::new(inbox))
         .invoke_handler(tauri::generate_handler![take_pending_commands])
         .setup(|app| {
+            #[cfg(target_os = "macos")]
+            manage_in_spaces(app.handle());
             let handle = app.handle().clone();
             if let Err(e) = control::serve(Arc::new(move |line| deliver(&handle, line))) {
                 eprintln!("roloi: cannot open control pipe {}: {e}", control::describe());
@@ -70,4 +72,26 @@ pub fn run() {
                 control::cleanup();
             }
         });
+}
+
+/// Makes Spaces treat the window like a normal window, also while it floats.
+///
+/// Without an explicit choice, macOS derives the window's Spaces behavior from
+/// its level: an always-on-top (floating) window counts as transient, so a Dock
+/// click does not switch to its Space and Cmd+` skips it.
+#[cfg(target_os = "macos")]
+fn manage_in_spaces(app: &AppHandle) {
+    use objc2_app_kit::{NSWindow, NSWindowCollectionBehavior};
+
+    let Some(Ok(ptr)) = app.get_webview_window("main").map(|w| w.ns_window()) else {
+        return;
+    };
+    // SAFETY: Tauri returns a valid NSWindow pointer for an existing window,
+    // and setup runs on the main thread.
+    let window = unsafe { &*ptr.cast::<NSWindow>() };
+    window.setCollectionBehavior(
+        window.collectionBehavior()
+            | NSWindowCollectionBehavior::Managed
+            | NSWindowCollectionBehavior::ParticipatesInCycle,
+    );
 }

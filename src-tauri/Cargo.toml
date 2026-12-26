@@ -37,5 +37,8 @@ strip = true
 tokio = { version = "1", features = ["net", "io-util"] }
 windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_Foundation"] }
 
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSWindow"] }
+
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
