@@ -43,6 +43,18 @@ npm run tauri dev
 npm run tauri build
 ```
 
+### Linux
+
+```sh
+npm run build:linux     # -> dist/linux/roloi (single file, no package)
+```
+
+Requires Node.js, Rust and the [Tauri system dependencies](https://tauri.app/start/prerequisites/#linux)
+(WebKitGTK 4.1, GTK 3).
+
+On Wayland, roloi runs through XWayland if available, because Wayland does not let
+a window keep itself above others. Set `GDK_BACKEND=wayland` to run natively, without always on top.
+
 ### Windows .exe from WSL2 / Linux
 
 ```sh

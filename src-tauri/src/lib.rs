@@ -1,6 +1,8 @@
 mod cli;
 mod console;
 mod control;
+#[cfg(target_os = "linux")]
+mod linux;
 
 use std::sync::{Arc, Mutex, PoisonError};
 use tauri::{AppHandle, Emitter, Manager, RunEvent};
@@ -53,12 +55,17 @@ pub fn run() {
         inbox.pending.push(line);
     }
 
+    #[cfg(target_os = "linux")]
+    linux::prefer_x11();
+
     tauri::Builder::default()
         .manage(Mutex::new(inbox))
         .invoke_handler(tauri::generate_handler![take_pending_commands])
         .setup(|app| {
             #[cfg(target_os = "macos")]
             manage_in_spaces(app.handle());
+            #[cfg(target_os = "linux")]
+            linux::ignore_x11_font_dpi();
             let handle = app.handle().clone();
             if let Err(e) = control::serve(Arc::new(move |line| deliver(&handle, line))) {
                 eprintln!("roloi: cannot open control pipe {}: {e}", control::describe());

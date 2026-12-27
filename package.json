@@ -16,6 +16,7 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "tauri": "tauri",
     "build:macos": "tauri build --target aarch64-apple-darwin --bundles 'app,dmg' && mkdir -p dist/macos && cp src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/roloi_*_aarch64.dmg dist/macos/",
+    "build:linux": "tauri build --no-bundle && mkdir -p dist/linux && cp src-tauri/target/release/roloi dist/linux/",
     "build:win": "tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --no-bundle && mkdir -p dist/windows-msvc && cp src-tauri/target/x86_64-pc-windows-msvc/release/roloi.exe dist/windows-msvc/",
     "build:win-gnu": "tauri build --target x86_64-pc-windows-gnu --no-bundle && mkdir -p dist/windows-gnu && cp src-tauri/target/x86_64-pc-windows-gnu/release/roloi.exe src-tauri/target/x86_64-pc-windows-gnu/release/WebView2Loader.dll dist/windows-gnu/",
     "start:win": "powershell.exe -NoProfile -Command \"Start-Process -FilePath '$(wslpath -w dist/windows-msvc/roloi.exe)'\"",
